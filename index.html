@@ -1,0 +1,935 @@
+‏<!DOCTYPE html>
+‏<html lang="ku" dir="rtl">
+‏<head>
+‏    <meta charset="UTF-8">
+‏    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+‏    <title>سیستەمی فرۆشتی تانکی پلاستیک - پەرەسەندوو</title>
+‏    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+‏    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+‏    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+‏    <style>
+‏        :root {
+‏            --bg-primary: #0a1628;
+‏            --bg-secondary: #111d35;
+‏            --bg-card: #162040;
+‏            --accent: #00d4aa;
+‏            --accent-dim: #00a885;
+‏            --accent-glow: rgba(0,212,170,0.15);
+‏            --danger: #ff4757;
+‏            --warning: #ffa502;
+‏            --text-primary: #e8f0fe;
+‏            --text-secondary: #8a9bb5;
+‏            --border: #1e3055;
+‏            --border-light: #2a4070;
+        }
+‏        *{margin:0;padding:0;box-sizing:border-box;}
+‏        body{font-family:'Noto Sans Arabic',sans-serif;background:var(--bg-primary);color:var(--text-primary);min-height:100vh;}
+‏        .bg-pattern{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;background:radial-gradient(ellipse 800px 600px at 20% 10%,rgba(0,212,170,0.06) 0%,transparent 60%),radial-gradient(ellipse 600px 500px at 80% 80%,rgba(0,100,200,0.05) 0%,transparent 60%);}
+‏        .floating-orb{position:fixed;border-radius:50%;filter:blur(80px);opacity:0.4;animation:floatOrb 12s ease-in-out infinite alternate;pointer-events:none;z-index:0;}
+‏        .orb-1{width:300px;height:300px;background:rgba(0,212,170,0.12);top:-50px;right:-100px;animation-duration:15s;}
+‏        .orb-2{width:250px;height:250px;background:rgba(0,100,200,0.1);bottom:-80px;left:-80px;animation-duration:18s;animation-delay:-5s;}
+‏        @keyframes floatOrb{0%{transform:translate(0,0) scale(1);}50%{transform:translate(30px,-20px) scale(1.1);}100%{transform:translate(-20px,30px) scale(0.95);}}
+‏        .glass-card{background:linear-gradient(135deg,rgba(22,32,64,0.9),rgba(17,29,53,0.95));border:1px solid var(--border);border-radius:16px;backdrop-filter:blur(20px);transition:all 0.3s ease;}
+‏        .glass-card:hover{border-color:var(--border-light);}
+‏        .input-field{width:100%;padding:12px 16px;background:rgba(10,22,40,0.8);border:1.5px solid var(--border);border-radius:10px;color:var(--text-primary);font-family:'Noto Sans Arabic',sans-serif;font-size:14px;transition:all 0.3s ease;outline:none;}
+‏        .input-field:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow);}
+‏        .input-field::placeholder{color:var(--text-secondary);opacity:0.5;}
+‏        .btn{padding:10px 20px;font-family:'Noto Sans Arabic',sans-serif;font-weight:700;font-size:13px;border:none;border-radius:10px;cursor:pointer;transition:all 0.3s ease;display:inline-flex;align-items:center;gap:6px;}
+‏        .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-dim));color:#0a1628;}
+‏        .btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,212,170,0.3);}
+‏        .btn-sm{padding:7px 14px;font-size:12px;border-radius:8px;}
+‏        .btn-edit{background:rgba(0,212,170,0.12);color:var(--accent);border:1px solid rgba(0,212,170,0.25);}
+‏        .btn-edit:hover{background:rgba(0,212,170,0.2);}
+‏        .btn-delete{background:rgba(255,71,87,0.1);color:var(--danger);border:1px solid rgba(255,71,87,0.2);}
+‏        .btn-delete:hover{background:rgba(255,71,87,0.2);}
+‏        .btn-cancel{background:rgba(138,155,181,0.1);color:var(--text-secondary);border:1px solid var(--border);}
+‏        .btn-warning{background:rgba(255,165,2,0.12);color:var(--warning);border:1px solid rgba(255,165,2,0.25);}
+‏        .btn-warning:hover{background:rgba(255,165,2,0.2);}
+‏        .btn-info{background:rgba(59,130,246,0.12);color:#60a5fa;border:1px solid rgba(59,130,246,0.25);}
+‏        .btn-info:hover{background:rgba(59,130,246,0.2);}
+‏        .btn-success{background:rgba(34,197,94,0.12);color:#22c55e;border:1px solid rgba(34,197,94,0.25);}
+‏        .btn-success:hover{background:rgba(34,197,94,0.2);}
+‏        .tabs{display:flex;gap:4px;background:rgba(10,22,40,0.6);border-radius:14px;padding:5px;border:1px solid var(--border);overflow-x:auto;}
+‏        .tab-btn{padding:10px 18px;border-radius:10px;border:none;background:transparent;color:var(--text-secondary);font-family:'Noto Sans Arabic',sans-serif;font-weight:600;font-size:12px;cursor:pointer;transition:all 0.3s ease;white-space:nowrap;display:flex;align-items:center;gap:7px;}
+‏        .tab-btn:hover{color:var(--text-primary);background:rgba(255,255,255,0.03);}
+‏        .tab-btn.active{background:linear-gradient(135deg,var(--accent),var(--accent-dim));color:#0a1628;box-shadow:0 4px 15px rgba(0,212,170,0.25);}
+‏        .tab-panel{display:none;}.tab-panel.active{display:block;animation:fadeIn 0.3s ease;}
+‏        @keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+‏        .data-table{width:100%;border-collapse:separate;border-spacing:0;}
+‏        .data-table thead th{padding:12px 14px;background:rgba(0,212,170,0.06);color:var(--accent);font-weight:700;font-size:12px;text-align:right;border-bottom:1.5px solid var(--border);}
+‏        .data-table tbody tr{transition:all 0.2s ease;}
+‏        .data-table tbody tr:hover{background:rgba(0,212,170,0.04);}
+‏        .data-table tbody td{padding:12px 14px;border-bottom:1px solid rgba(30,48,85,0.5);font-size:13px;vertical-align:middle;}
+‏        .stat-card{background:linear-gradient(135deg,rgba(22,32,64,0.9),rgba(17,29,53,0.95));border:1px solid var(--border);border-radius:14px;padding:20px;position:relative;overflow:hidden;transition:all 0.3s ease;}
+‏        .stat-card::before{content:'';position:absolute;top:0;right:0;width:4px;height:100%;border-radius:0 14px 14px 0;}
+‏        .stat-card.accent::before{background:var(--accent);}
+‏        .stat-card.warning::before{background:var(--warning);}
+‏        .stat-card.info::before{background:#3b82f6;}
+‏        .stat-card.success::before{background:#22c55e;}
+‏        .stat-card.danger::before{background:var(--danger);}
+‏        .stat-card.purple::before{background:#a855f7;}
+‏        .stat-card:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,0,0,0.3);}
+‏        .stat-number{font-size:26px;font-weight:900;line-height:1;margin:6px 0 2px;}
+‏        .modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(5,10,20,0.85);backdrop-filter:blur(8px);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;}
+‏        .modal-overlay.active{display:flex;}
+‏        .modal-content{background:linear-gradient(135deg,var(--bg-card),var(--bg-secondary));border:1px solid var(--border-light);border-radius:20px;padding:28px;width:100%;max-width:550px;animation:slideUp 0.3s ease;max-height:90vh;overflow-y:auto;}
+‏        @keyframes slideUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+‏        .toast-container{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:2000;display:flex;flex-direction:column;gap:8px;pointer-events:none;}
+‏        .toast{padding:12px 20px;border-radius:10px;font-size:13px;font-weight:600;font-family:'Noto Sans Arabic',sans-serif;pointer-events:auto;animation:toastIn 0.3s ease,toastOut 0.3s ease 2.5s forwards;box-shadow:0 8px 30px rgba(0,0,0,0.4);display:flex;align-items:center;gap:8px;}
+‏        .toast.success{background:linear-gradient(135deg,#0d3329,#0a2a22);border:1px solid rgba(0,212,170,0.3);color:var(--accent);}
+‏        .toast.error{background:linear-gradient(135deg,#331520,#2a0f1a);border:1px solid rgba(255,71,87,0.3);color:var(--danger);}
+‏        .toast.info{background:linear-gradient(135deg,#0d2240,#0a1a33);border:1px solid rgba(59,130,246,0.3);color:#60a5fa;}
+‏        .toast.warning{background:linear-gradient(135deg,#332a0d,#2a200a);border:1px solid rgba(255,165,2,0.3);color:var(--warning);}
+‏        @keyframes toastIn{from{opacity:0;transform:translateY(-15px);}to{opacity:1;transform:translateY(0);}}
+‏        @keyframes toastOut{from{opacity:1;}to{opacity:0;transform:translateY(-15px);}}
+‏        .size-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;background:rgba(0,212,170,0.08);border:1px solid rgba(0,212,170,0.15);border-radius:16px;font-weight:700;color:var(--accent);font-size:13px;}
+‏        .price-tag{font-weight:800;font-size:15px;color:var(--warning);}
+‏        .editing-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;background:rgba(255,165,2,0.1);border:1px solid rgba(255,165,2,0.25);border-radius:16px;color:var(--warning);font-size:11px;font-weight:600;}
+‏        .stock-low{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;background:rgba(255,71,87,0.1);border:1px solid rgba(255,71,87,0.2);border-radius:16px;color:var(--danger);font-size:11px;font-weight:700;animation:pulse-red 2s ease-in-out infinite;}
+‏        .stock-ok{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.2);border-radius:16px;color:#22c55e;font-size:11px;font-weight:700;}
+‏        @keyframes pulse-red{0%,100%{opacity:1;}50%{opacity:0.6;}}
+‏        .debt-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;background:rgba(255,71,87,0.1);border:1px solid rgba(255,71,87,0.2);border-radius:16px;color:var(--danger);font-size:11px;font-weight:700;}
+‏        .paid-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.2);border-radius:16px;color:#22c55e;font-size:11px;font-weight:700;}
+‏        .partial-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;background:rgba(255,165,2,0.1);border:1px solid rgba(255,165,2,0.2);border-radius:16px;color:var(--warning);font-size:11px;font-weight:700;}
+‏        select.input-field{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238a9bb5' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 14px center;padding-left:34px;}
+‏        .header-glow{position:absolute;bottom:0;left:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0.4;}
+‏        .section-title{display:flex;align-items:center;gap:10px;margin-bottom:18px;}
+‏        .section-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+‏        .filter-row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:16px;padding:14px;background:rgba(10,22,40,0.5);border-radius:10px;border:1px solid var(--border);}
+‏        .filter-row label{display:block;font-size:10px;font-weight:600;color:var(--text-secondary);margin-bottom:4px;}
+‏        .filter-row .input-field{padding:8px 12px;font-size:12px;}
+‏        @media print{body{background:#fff!important;color:#000!important;}.no-print{display:none!important;}.print-only{display:block!important;}.glass-card,.stat-card{background:#fff!important;border:1px solid #ddd!important;}.data-table thead th{background:#f0f0f0!important;color:#000!important;}.data-table tbody td{color:#000!important;border-color:#ddd!important;}.size-badge{background:#e8f5e9!important;color:#000!important;border-color:#a5d6a7!important;}.price-tag{color:#000!important;}}
+‏        .print-only{display:none;}
+‏        ::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-track{background:var(--bg-primary);}::-webkit-scrollbar-thumb{background:var(--border-light);border-radius:3px;}
+‏        @media(max-width:768px){.data-table thead{display:none;}.data-table tbody tr{display:flex;flex-direction:column;padding:14px;border-bottom:1px solid var(--border);gap:8px;}.data-table tbody td{border-bottom:none;padding:3px 0;display:flex;justify-content:space-between;align-items:center;}.data-table tbody td::before{content:attr(data-label);font-weight:700;color:var(--text-secondary);font-size:11px;}.stat-number{font-size:20px;}.tabs{gap:2px;padding:3px;}.tab-btn{padding:8px 10px;font-size:10px;}.filter-row{flex-direction:column;}.filter-row .input-field{max-width:100%!important;}}
+‏    </style>
+‏</head>
+‏<body>
+‏    <div class="bg-pattern"></div>
+‏    <div class="floating-orb orb-1"></div>
+‏    <div class="floating-orb orb-2"></div>
+‏    <div class="toast-container" id="toastContainer"></div>
+
+‏    <header class="no-print" style="position:relative;z-index:10;background:rgba(10,22,40,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);">
+‏        <div class="header-glow"></div>
+‏        <div style="max-width:1300px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+‏            <div style="display:flex;align-items:center;gap:12px;">
+‏                <div style="width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-dim));display:flex;align-items:center;justify-content:center;font-size:18px;color:#0a1628;"><i class="fas fa-database"></i></div>
+‏                <div>
+‏                    <h1 style="font-size:17px;font-weight:800;line-height:1.2;">سیستەمی تانکی پلاستیک</h1>
+‏                    <p style="font-size:11px;color:var(--text-secondary);">بەڕێوەبردن | فرۆشتن | قەرز | خەرجی</p>
+‏                </div>
+‏            </div>
+‏            <div style="display:flex;align-items:center;gap:10px;">
+‏                <span style="font-size:11px;color:var(--text-secondary);" id="currentTime"></span>
+‏                <button class="btn btn-sm btn-info" onclick="exportData()" title="هەناردەکردن"><i class="fas fa-download"></i></button>
+‏                <label class="btn btn-sm btn-warning" style="cursor:pointer;" title="گەڕانەوەی داتا">
+‏                    <i class="fas fa-upload"></i>
+‏                    <input type="file" accept=".json" onchange="importData(event)" style="display:none;">
+‏                </label>
+‏            </div>
+‏        </div>
+‏    </header>
+
+‏    <main class="no-print" style="position:relative;z-index:10;max-width:1300px;margin:0 auto;padding:20px 20px 60px;">
+        <!-- ئامارەکان -->
+‏        <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin-bottom:20px;">
+‏            <div class="stat-card accent"><span style="color:var(--text-secondary);font-size:11px;font-weight:600;">کۆی جۆرەکان</span><div class="stat-number" style="color:var(--accent);" id="statTypes">0</div></div>
+‏            <div class="stat-card success"><span style="color:var(--text-secondary);font-size:11px;font-weight:600;">کۆی فرۆشراو</span><div class="stat-number" style="color:#22c55e;" id="statSold">0</div><span style="color:var(--text-secondary);font-size:10px;">دانە</span></div>
+‏            <div class="stat-card warning"><span style="color:var(--text-secondary);font-size:11px;font-weight:600;">کۆی داهات</span><div class="stat-number" style="color:var(--warning);" id="statIncome">0</div><span style="color:var(--text-secondary);font-size:10px;">دینار</span></div>
+‏            <div class="stat-card danger"><span style="color:var(--text-secondary);font-size:11px;font-weight:600;">کۆی قەرز</span><div class="stat-number" style="color:var(--danger);" id="statDebt">0</div><span style="color:var(--text-secondary);font-size:10px;">دینار</span></div>
+‏            <div class="stat-card info"><span style="color:var(--text-secondary);font-size:11px;font-weight:600;">ژمارەی فاتۆرە</span><div class="stat-number" style="color:#60a5fa;" id="statInvoices">0</div></div>
+‏            <div class="stat-card purple"><span style="color:var(--text-secondary);font-size:11px;font-weight:600;">کۆی خەرجی</span><div class="stat-number" style="color:#a855f7;" id="statExpenses">0</div><span style="color:var(--text-secondary);font-size:10px;">دینار</span></div>
+‏            <div class="stat-card danger"><span style="color:var(--text-secondary);font-size:11px;font-weight:600;">ئەمڕۆ فرۆشرا</span><div class="stat-number" style="color:var(--danger);" id="statToday">0</div><span style="color:var(--text-secondary);font-size:10px;">دانە</span></div>
+‏        </section>
+
+‏        <div id="stockAlerts" style="display:none;margin-bottom:16px;"></div>
+
+        <!-- تابەکان -->
+‏        <div class="tabs no-print" style="margin-bottom:20px;">
+‏            <button class="tab-btn active" onclick="switchTab('tanks',this)"><i class="fas fa-box"></i> تانکەکان</button>
+‏            <button class="tab-btn" onclick="switchTab('sell',this)"><i class="fas fa-cash-register"></i> فرۆشتن</button>
+‏            <button class="tab-btn" onclick="switchTab('invoices',this)"><i class="fas fa-file-invoice"></i> فاتۆرەکان</button>
+‏            <button class="tab-btn" onclick="switchTab('debts',this)"><i class="fas fa-hand-holding-usd"></i> قەرزەکان</button>
+‏            <button class="tab-btn" onclick="switchTab('expenses',this)"><i class="fas fa-receipt"></i> خەرجیەکان</button>
+‏            <button class="tab-btn" onclick="switchTab('history',this)"><i class="fas fa-chart-line"></i> مێژوو</button>
+‏        </div>
+
+        <!-- تابی تانکەکان -->
+‏        <div class="tab-panel active" id="panel-tanks">
+‏            <div class="glass-card" style="padding:24px;margin-bottom:16px;">
+‏                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px;">
+‏                    <div class="section-title" style="margin-bottom:0;">
+‏                        <div class="section-icon" style="background:rgba(0,212,170,0.1);color:var(--accent);"><i class="fas fa-plus" id="formIcon"></i></div>
+‏                        <div><h2 style="font-size:15px;font-weight:800;" id="formTitle">زیادکردنی تانکی نوێ</h2><p style="font-size:11px;color:var(--text-secondary);" id="formSub">قەبارە، نرخ، و ستۆک تۆمار بکە</p></div>
+‏                    </div>
+‏                    <span class="editing-badge" id="editBadge" style="display:none;"><i class="fas fa-pen" style="font-size:9px;"></i> دەستکاری</span>
+‏                </div>
+‏                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-bottom:16px;">
+‏                    <div><label style="display:block;font-size:11px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;">ناو</label><input type="text" class="input-field" id="tName" placeholder="تانکی سەرەوە"></div>
+‏                    <div><label style="display:block;font-size:11px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;">قەبارە (لیتر)</label><input type="number" class="input-field" id="tSize" placeholder="1000" min="1"></div>
+‏                    <div><label style="display:block;font-size:11px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;">نرخ (دینار)</label><input type="number" class="input-field" id="tPrice" placeholder="85000" min="0"></div>
+‏                    <div><label style="display:block;font-size:11px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;">ستۆک (دانە)</label><input type="number" class="input-field" id="tStock" placeholder="50" min="0"></div>
+‏                    <div><label style="display:block;font-size:11px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;">ئاگاداری ستۆک</label><input type="number" class="input-field" id="tMinStock" placeholder="10" min="0"></div>
+‏                    <div><label style="display:block;font-size:11px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;">ڕەنگ</label><select class="input-field" id="tColor"><option value="سپی">سپی</option><option value="شین">شین</option><option value="سەوز">سەوز</option><option value="ڕەش">ڕەش</option><option value="سور">سور</option><option value="زەرد">زەرد</option></select></div>
+‏                </div>
+‏                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+‏                    <button class="btn btn-primary" onclick="saveTank()" id="saveBtn"><i class="fas fa-save"></i> پاشەکەوت</button>
+‏                    <button class="btn btn-cancel" onclick="cancelEdit()" id="cancelBtn" style="display:none;"><i class="fas fa-times"></i> هەڵوەشاندنەوە</button>
+‏                </div>
+‏            </div>
+‏            <div class="glass-card" style="padding:24px;">
+‏                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:12px;">
+‏                    <h2 style="font-size:15px;font-weight:800;"><i class="fas fa-list" style="color:var(--accent);margin-left:8px;"></i>لیستی تانکەکان</h2>
+‏                    <input type="text" class="input-field" id="searchTanks" placeholder="گەڕان..." oninput="renderTanks()" style="max-width:220px;">
+‏                </div>
+‏                <div style="overflow-x:auto;border-radius:10px;border:1px solid var(--border);">
+‏                    <table class="data-table" id="tanksTable"><thead><tr><th>#</th><th>ناو</th><th>قەبارە</th><th>نرخ</th><th>ستۆک</th><th>ڕەنگ</th><th>کردار</th></tr></thead><tbody id="tanksBody"></tbody></table>
+‏                </div>
+‏                <div id="emptyTanks" style="display:none;text-align:center;padding:40px 20px;"><i class="fas fa-box-open" style="font-size:40px;color:var(--border-light);margin-bottom:12px;display:block;"></i><p style="color:var(--text-secondary);font-size:13px;">هیچ تانکێک نییە</p></div>
+‏            </div>
+‏        </div>
+
+        <!-- تابی فرۆشتن -->
+‏        <div class="tab-panel" id="panel-sell">
+‏            <div class="glass-card" style="padding:24px;">
+‏                <div class="section-title"><div class="section-icon" style="background:rgba(0,212,170,0.1);color:var(--accent);"><i class="fas fa-cash-register"></i></div><div><h2 style="font-size:15px;font-weight:800;">فرۆشتی نوێ</h2><p style="font-size:11px;color:var(--text-secondary);">زانیاری کڕیار و تانکەکان تۆمار بکە</p></div></div>
+‏                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px;">
+‏                    <div><label style="display:block;font-size:11px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;">ناوی کڕیار</label><input type="text" class="input-field" id="custName" placeholder="ناوی کڕیار"></div>
+‏                    <div><label style="display:block;font-size:11px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;">ژمارەی مۆبایل</label><input type="text" class="input-field" id="custPhone" placeholder="0750 000 0000"></div>
+‏                    <div><label style="display:block;font-size:11px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;">شوێن</label><input type="text" class="input-field" id="custAddr" placeholder="ناوچە یان شار"></div>
+‏                    <div><label style="display:block;font-size:11px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;">جۆری پارەدان</label><select class="input-field" id="payType" onchange="togglePartial()"><option value="cash">پارەی نەقد</option><option value="debt">قەرز</option><option value="partial">بەشی نەقد + بەشی قەرز</option></select></div>
+‏                </div>
+‏                <div id="partialPayRow" style="display:none;margin-bottom:16px;padding:14px;background:rgba(255,165,2,0.05);border:1px solid rgba(255,165,2,0.15);border-radius:10px;">
+‏                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+‏                        <div><label style="display:block;font-size:11px;font-weight:600;color:var(--warning);margin-bottom:6px;">بەشی نەقد (دینار)</label><input type="number" class="input-field" id="partialCash" placeholder="0" min="0" oninput="calcPartial()"></div>
+‏                        <div><label style="display:block;font-size:11px;font-weight:600;color:var(--danger);margin-bottom:6px;">بەشی قەرز (ئۆتۆماتیک)</label><input type="number" class="input-field" id="partialDebt" readonly style="opacity:0.7;"></div>
+‏                    </div>
+‏                </div>
+‏                <div style="display:grid;grid-template-columns:1fr 100px 100px auto;gap:10px;align-items:end;margin-bottom:16px;">
+‏                    <div><label style="display:block;font-size:11px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;">تانک هەڵبژێرە</label><select class="input-field" id="selTank" onchange="updateSelPrice()"></select></div>
+‏                    <div><label style="display:block;font-size:11px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;">ژمارە</label><input type="number" class="input-field" id="selQty" value="1" min="1"></div>
+‏                    <div><label style="display:block;font-size:11px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;">نرخ</label><input type="number" class="input-field" id="selPrice" min="0"></div>
+‏                    <button class="btn btn-primary" onclick="addInvoiceItem()" style="height:44px;"><i class="fas fa-plus"></i> زیاد</button>
+‏                </div>
+‏                <div style="border:1px solid var(--border);border-radius:10px;padding:14px;min-height:60px;margin-bottom:16px;" id="invoiceItemsBox">
+‏                    <div style="text-align:center;padding:20px;color:var(--text-secondary);font-size:13px;" id="emptyInvoice"><i class="fas fa-shopping-cart" style="display:block;font-size:28px;margin-bottom:8px;opacity:0.3;"></i>تانک زیاد بکە بۆ فاتۆرەکە</div>
+‏                    <div id="invoiceItemsList"></div>
+‏                </div>
+‏                <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+‏                    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+‏                        <span style="font-size:13px;color:var(--text-secondary);">کۆی دانە: <strong style="color:var(--text-primary);" id="totalQty">0</strong></span>
+‏                        <span style="font-size:18px;font-weight:900;color:var(--warning);">کۆی گشتی: <span id="totalPrice">0</span> دینار</span>
+‏                    </div>
+‏                    <div style="display:flex;gap:8px;">
+‏                        <button class="btn btn-primary" onclick="completeSale()"><i class="fas fa-check"></i> تەواوکردنی فرۆشتن</button>
+‏                        <button class="btn btn-cancel" onclick="clearInvoice()"><i class="fas fa-times"></i> پاککردنەوە</button>
+‏                    </div>
+‏                </div>
+‏            </div>
+‏        </div>
+
+        <!-- تابی فاتۆرەکان -->
+‏        <div class="tab-panel" id="panel-invoices">
+‏            <div class="glass-card" style="padding:24px;">
+‏                <div class="filter-row">
+‏                    <div style="flex:1;min-width:160px;"><label>گەڕان</label><input type="text" class="input-field" id="searchInv" placeholder="ناو یان ژمارەی فاتۆرە..." oninput="renderInvoices()"></div>
+‏                    <div style="min-width:130px;"><label>لە بەروار</label><input type="date" class="input-field" id="invFrom" onchange="renderInvoices()"></div>
+‏                    <div style="min-width:130px;"><label>بۆ بەروار</label><input type="date" class="input-field" id="invTo" onchange="renderInvoices()"></div>
+‏                    <div style="min-width:120px;"><label>پارەدان</label><select class="input-field" id="invPayFilter" onchange="renderInvoices()"><option value="all">هەمووی</option><option value="cash">نەقد</option><option value="debt">قەرز</option><option value="partial">بەشی قەرز</option></select></div>
+‏                    <button class="btn btn-sm btn-cancel" onclick="document.getElementById('searchInv').value='';document.getElementById('invFrom').value='';document.getElementById('invTo').value='';document.getElementById('invPayFilter').value='all';renderInvoices();" style="height:36px;"><i class="fas fa-undo"></i></button>
+‏                </div>
+‏                <div style="overflow-x:auto;border-radius:10px;border:1px solid var(--border);">
+‏                    <table class="data-table"><thead><tr><th>#</th><th>ژمارە</th><th>کڕیار</th><th>مۆبایل</th><th>دانە</th><th>کۆی گشتی</th><th>پارەدان</th><th>قەرز</th><th>بەروار</th><th>کردار</th></tr></thead><tbody id="invBody"></tbody></table>
+‏                </div>
+‏                <div id="emptyInv" style="display:none;text-align:center;padding:40px 20px;"><i class="fas fa-file-alt" style="font-size:40px;color:var(--border-light);margin-bottom:12px;display:block;"></i><p style="color:var(--text-secondary);font-size:13px;">هیچ فاتۆرەیەک نییە</p></div>
+‏            </div>
+‏        </div>
+
+        <!-- تابی قەرزەکان -->
+‏        <div class="tab-panel" id="panel-debts">
+‏            <div class="glass-card" style="padding:24px;">
+‏                <div class="section-title"><div class="section-icon" style="background:rgba(255,71,87,0.1);color:var(--danger);"><i class="fas fa-hand-holding-usd"></i></div><div><h2 style="font-size:15px;font-weight:800;">لیستی قەرزەکان</h2><p style="font-size:11px;color:var(--text-secondary);">فاتۆرە قەرزدارەکان و پارەدانەکانیان</p></div></div>
+‏                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px;">
+‏                    <div class="stat-card danger"><span style="color:var(--text-secondary);font-size:11px;font-weight:600;">کۆی قەرزی ماوە</span><div class="stat-number" style="color:var(--danger);" id="debtRemain">0</div></div>
+‏                    <div class="stat-card warning"><span style="color:var(--text-secondary);font-size:11px;font-weight:600;">کۆی قەرزی ئەسڵی</span><div class="stat-number" style="color:var(--warning);" id="debtOrig">0</div></div>
+‏                    <div class="stat-card success"><span style="color:var(--text-secondary);font-size:11px;font-weight:600;">کۆی پارەدراو</span><div class="stat-number" style="color:#22c55e;" id="debtPaid">0</div></div>
+‏                </div>
+‏                <div style="overflow-x:auto;border-radius:10px;border:1px solid var(--border);">
+‏                    <table class="data-table"><thead><tr><th>فاتۆرە</th><th>کڕیار</th><th>مۆبایل</th><th>قەرزی ئەسڵی</th><th>پارەدراو</th><th>ماوە</th><th>دۆخ</th><th>بەروار</th><th>کردار</th></tr></thead><tbody id="debtBody"></tbody></table>
+‏                </div>
+‏                <div id="emptyDebt" style="display:none;text-align:center;padding:40px 20px;"><i class="fas fa-check-circle" style="font-size:40px;color:rgba(34,197,94,0.3);margin-bottom:12px;display:block;"></i><p style="color:var(--text-secondary);font-size:13px;">هیچ قەرزێک نییە</p></div>
+‏            </div>
+‏        </div>
+
+        <!-- تابی خەرجیەکان -->
+‏        <div class="tab-panel" id="panel-expenses">
+‏            <div class="glass-card" style="padding:24px;margin-bottom:16px;">
+‏                <div class="section-title"><div class="section-icon" style="background:rgba(168,85,247,0.1);color:#a855f7;"><i class="fas fa-receipt"></i></div><div><h2 style="font-size:15px;font-weight:800;">زیادکردنی خەرجی</h2><p style="font-size:11px;color:var(--text-secondary);">خەرجیی بازرگانییەکەت تۆمار بکە</p></div></div>
+‏                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px;">
+‏                    <div><label style="display:block;font-size:11px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;">ناوی خەرجی</label><input type="text" class="input-field" id="expName" placeholder="کرێی بارکردن"></div>
+‏                    <div><label style="display:block;font-size:11px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;">بها (دینار)</label><input type="number" class="input-field" id="expAmount" placeholder="50000" min="0"></div>
+‏                    <div><label style="display:block;font-size:11px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;">جۆر</label><select class="input-field" id="expCategory"><option value="بارکردن">بارکردن</option><option value="کرێ">کرێ</option><option value="کارەبا">کارەبا</option><option value="ئاو">ئاو</option><option value="چاککردنەوە">چاککردنەوە</option><option value="ماتۆر">ماتۆر/گاز</option><option value="ئامێر">ئامێر و کەرەستە</option><option value="ئایندەم">ئایندەم</option><option value="هیتر">هیتر</option></select></div>
+‏                </div>
+‏                <button class="btn btn-primary" onclick="addExpense()"><i class="fas fa-plus"></i> زیادکردنی خەرجی</button>
+‏            </div>
+‏            <div class="glass-card" style="padding:24px;">
+‏                <div class="filter-row">
+‏                    <div style="flex:1;min-width:160px;"><label>گەڕان</label><input type="text" class="input-field" id="searchExp" placeholder="گەڕان..." oninput="renderExpenses()"></div>
+‏                    <div style="min-width:130px;"><label>لە بەروار</label><input type="date" class="input-field" id="expFrom" onchange="renderExpenses()"></div>
+‏                    <div style="min-width:130px;"><label>بۆ بەروار</label><input type="date" class="input-field" id="expTo" onchange="renderExpenses()"></div>
+‏                    <button class="btn btn-sm btn-cancel" onclick="document.getElementById('searchExp').value='';document.getElementById('expFrom').value='';document.getElementById('expTo').value='';renderExpenses();" style="height:36px;"><i class="fas fa-undo"></i></button>
+‏                </div>
+‏                <div style="overflow-x:auto;border-radius:10px;border:1px solid var(--border);">
+‏                    <table class="data-table"><thead><tr><th>#</th><th>ناوی خەرجی</th><th>بها</th><th>جۆر</th><th>بەروار</th><th>کردار</th></tr></thead><tbody id="expBody"></tbody></table>
+‏                </div>
+‏                <div id="emptyExp" style="display:none;text-align:center;padding:40px 20px;"><i class="fas fa-receipt" style="font-size:40px;color:var(--border-light);margin-bottom:12px;display:block;"></i><p style="color:var(--text-secondary);font-size:13px;">هیچ خەرجییەک نییە</p></div>
+‏            </div>
+‏        </div>
+
+        <!-- تابی مێژوو -->
+‏        <div class="tab-panel" id="panel-history">
+‏            <div class="glass-card" style="padding:24px;margin-bottom:16px;">
+‏                <div class="section-title"><div class="section-icon" style="background:rgba(0,212,170,0.1);color:var(--accent);"><i class="fas fa-chart-bar"></i></div><div><h2 style="font-size:15px;font-weight:800;">ترین فرۆشراوەکان</h2></div></div>
+‏                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;" id="topSellers"></div>
+‏                <div id="emptyTop" style="display:none;text-align:center;padding:20px;color:var(--text-secondary);font-size:13px;">هیچ فرۆشراوێک نییە</div>
+‏            </div>
+‏            <div class="glass-card" style="padding:24px;">
+‏                <div class="filter-row">
+‏                    <div style="min-width:130px;"><label>لە بەروار</label><input type="date" class="input-field" id="histFrom" onchange="renderHistory()"></div>
+‏                    <div style="min-width:130px;"><label>بۆ بەروار</label><input type="date" class="input-field" id="histTo" onchange="renderHistory()"></div>
+‏                    <button class="btn btn-sm btn-cancel" onclick="document.getElementById('histFrom').value='';document.getElementById('histTo').value='';renderHistory();" style="height:36px;"><i class="fas fa-undo"></i></button>
+‏                </div>
+‏                <div style="overflow-x:auto;border-radius:10px;border:1px solid var(--border);">
+‏                    <table class="data-table"><thead><tr><th>بەروار</th><th>تانک</th><th>قەبارە</th><th>دانە</th><th>نرخی یەک دانە</th><th>کۆ</th><th>کڕیار</th></tr></thead><tbody id="histBody"></tbody></table>
+‏                </div>
+‏                <div id="emptyHist" style="display:none;text-align:center;padding:40px 20px;"><i class="fas fa-chart-line" style="font-size:40px;color:var(--border-light);margin-bottom:12px;display:block;"></i><p style="color:var(--text-secondary);font-size:13px;">هیچ مێژوویەک نییە</p></div>
+‏            </div>
+‏        </div>
+‏    </main>
+
+    <!-- مۆداڵی سڕینەوە -->
+‏    <div class="modal-overlay" id="deleteModal">
+‏        <div class="modal-content" style="max-width:400px;text-align:center;">
+‏            <div style="width:56px;height:56px;border-radius:50%;background:rgba(255,71,87,0.1);border:2px solid rgba(255,71,87,0.2);display:inline-flex;align-items:center;justify-content:center;margin-bottom:14px;"><i class="fas fa-trash-alt" style="font-size:22px;color:var(--danger);"></i></div>
+‏            <h3 style="font-size:16px;font-weight:800;margin-bottom:8px;">دڵنیایت لە سڕینەوە؟</h3>
+‏            <p style="font-size:12px;color:var(--text-secondary);margin-bottom:20px;" id="deleteText"></p>
+‏            <div style="display:flex;gap:10px;">
+‏                <button class="btn btn-delete" style="flex:1;justify-content:center;padding:12px;" onclick="confirmDelete()"><i class="fas fa-trash"></i> بەڵێ</button>
+‏                <button class="btn btn-cancel" style="flex:1;justify-content:center;padding:12px;" onclick="closeModal('deleteModal')">نەخێر</button>
+‏            </div>
+‏        </div>
+‏    </div>
+
+    <!-- مۆداڵی وردەکاری فاتۆرە -->
+‏    <div class="modal-overlay" id="invDetailModal">
+‏        <div class="modal-content" style="max-width:500px;">
+‏            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+‏                <h3 style="font-size:16px;font-weight:800;"><i class="fas fa-file-invoice" style="color:var(--accent);margin-left:8px;"></i>وردەکاری فاتۆرە</h3>
+‏                <button class="btn btn-cancel btn-sm" onclick="closeModal('invDetailModal')"><i class="fas fa-times"></i></button>
+‏            </div>
+‏            <div id="invDetailContent"></div>
+‏            <div style="margin-top:16px;display:flex;gap:8px;">
+‏                <button class="btn btn-info btn-sm" onclick="printInvoice()"><i class="fas fa-print"></i> چاپکردن</button>
+‏                <button class="btn btn-cancel btn-sm" onclick="closeModal('invDetailModal')">داخستن</button>
+‏            </div>
+‏        </div>
+‏    </div>
+
+    <!-- مۆداڵی پارەدانی قەرز -->
+‏    <div class="modal-overlay" id="payDebtModal">
+‏        <div class="modal-content" style="max-width:400px;">
+‏            <div class="section-title"><div class="section-icon" style="background:rgba(34,197,94,0.1);color:#22c55e;"><i class="fas fa-money-bill-wave"></i></div><div><h3 style="font-size:16px;font-weight:800;">پارەدانی قەرز</h3><p style="font-size:11px;color:var(--text-secondary);" id="payDebtInfo"></p></div></div>
+‏            <div style="margin-bottom:16px;">
+‏                <label style="display:block;font-size:11px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;">بەکی پارەدان (دینار)</label>
+‏                <input type="number" class="input-field" id="payDebtAmount" placeholder="0" min="1">
+‏            </div>
+‏            <div style="display:flex;gap:10px;">
+‏                <button class="btn btn-success" style="flex:1;justify-content:center;" onclick="confirmPayDebt()"><i class="fas fa-check"></i> پارەدان</button>
+‏                <button class="btn btn-cancel" style="flex:1;justify-content:center;" onclick="closeModal('payDebtModal')">هەڵوەشاندنەوە</button>
+‏            </div>
+‏        </div>
+‏    </div>
+
+‏    <div id="printArea" class="print-only" style="padding:30px;direction:rtl;font-family:'Noto Sans Arabic',sans-serif;"></div>
+
+‏    <script>
+        // === داتا ===
+‏        let tanks = JSON.parse(localStorage.getItem('pt_tanks') || '[]');
+‏        let invoices = JSON.parse(localStorage.getItem('pt_invoices') || '[]');
+‏        let expenses = JSON.parse(localStorage.getItem('pt_expenses') || '[]');
+‏        let currentInvoice = [];
+‏        let editingId = null;
+‏        let deleteTarget = null;
+‏        let deleteType = '';
+‏        let viewingInvId = null;
+‏        let payingDebtId = null;
+
+‏        function save() {
+‏            localStorage.setItem('pt_tanks', JSON.stringify(tanks));
+‏            localStorage.setItem('pt_invoices', JSON.stringify(invoices));
+‏            localStorage.setItem('pt_expenses', JSON.stringify(expenses));
+        }
+
+        // === تۆست ===
+‏        function toast(msg, type) {
+‏            type = type || 'success';
+‏            var c = document.getElementById('toastContainer');
+‏            var t = document.createElement('div');
+‏            t.className = 'toast ' + type;
+‏            var icons = {success:'fa-check-circle',error:'fa-exclamation-circle',info:'fa-info-circle',warning:'fa-exclamation-triangle'};
+‏            t.innerHTML = '<i class="fas ' + (icons[type]||'fa-info-circle') + '"></i> ' + msg;
+‏            c.appendChild(t);
+‏            setTimeout(function(){ if(t.parentNode) t.remove(); }, 3000);
+        }
+
+        // === مۆداڵ ===
+‏        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+        // === تاب ===
+‏        function switchTab(name, btn) {
+‏            document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+‏            document.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.remove('active'); });
+‏            btn.classList.add('active');
+‏            document.getElementById('panel-' + name).classList.add('active');
+‏            if (name === 'sell') populateTankSelect();
+‏            if (name === 'invoices') renderInvoices();
+‏            if (name === 'debts') renderDebts();
+‏            if (name === 'expenses') renderExpenses();
+‏            if (name === 'history') renderHistory();
+        }
+
+        // === کات ===
+‏        function updateClock() {
+‏            var now = new Date();
+‏            document.getElementById('currentTime').textContent = now.toLocaleDateString('ku',{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
+        }
+‏        updateClock(); setInterval(updateClock, 30000);
+
+        // === فۆرمات ===
+‏        function fmt(n) { return Number(n||0).toLocaleString('en-US'); }
+‏        function fmtDate(iso) { return new Date(iso).toLocaleDateString('ku',{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}); }
+‏        function fmtDateShort(iso) { return new Date(iso).toLocaleDateString('ku',{year:'numeric',month:'short',day:'numeric'}); }
+‏        function getColorDot(c) {
+‏            var map = {'سپی':'#e8f0fe','شین':'#3b82f6','سەوز':'#22c55e','ڕەش':'#6b7280','سور':'#ef4444','زەرد':'#eab308'};
+‏            var color = map[c] || '#8a9bb5';
+‏            return '<span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:10px;height:10px;border-radius:50%;background:'+color+';border:1.5px solid rgba(255,255,255,0.15);display:inline-block;"></span>'+c+'</span>';
+        }
+‏        function payBadge(type) {
+‏            if(type==='cash') return '<span class="paid-badge"><i class="fas fa-check" style="font-size:9px;"></i> نەقد</span>';
+‏            if(type==='debt') return '<span class="debt-badge"><i class="fas fa-clock" style="font-size:9px;"></i> قەرز</span>';
+‏            if(type==='partial') return '<span class="partial-badge"><i class="fas fa-exchange-alt" style="font-size:9px;"></i> بەشی قەرز</span>';
+‏            return type;
+        }
+
+        // === ئامارەکان ===
+‏        function updateStats() {
+‏            document.getElementById('statTypes').textContent = tanks.length;
+‏            var totalSold=0, totalIncome=0, todaySold=0, totalDebt=0, totalExp=0;
+‏            var todayStr = new Date().toDateString();
+‏            invoices.forEach(function(inv){
+‏                var invQty=0;
+‏                inv.items.forEach(function(it){ totalSold+=it.qty; totalIncome+=it.qty*it.price; invQty+=it.qty; });
+‏                if(new Date(inv.date).toDateString()===todayStr) todaySold+=invQty;
+‏                var remaining = (inv.debtOriginal||0) - (inv.debtPaid||0);
+‏                if(remaining > 0) totalDebt += remaining;
+            });
+‏            expenses.forEach(function(e){ totalExp += e.amount; });
+‏            document.getElementById('statSold').textContent = totalSold;
+‏            document.getElementById('statIncome').textContent = fmt(totalIncome);
+‏            document.getElementById('statDebt').textContent = fmt(totalDebt);
+‏            document.getElementById('statInvoices').textContent = invoices.length;
+‏            document.getElementById('statExpenses').textContent = fmt(totalExp);
+‏            document.getElementById('statToday').textContent = todaySold;
+‏            checkStockAlerts();
+        }
+
+‏        function checkStockAlerts() {
+‏            var low = tanks.filter(function(t){ return t.minStock && t.stock <= t.minStock; });
+‏            var box = document.getElementById('stockAlerts');
+‏            if(low.length === 0){ box.style.display='none'; return; }
+‏            box.style.display='block';
+‏            box.innerHTML = '<div style="padding:12px 16px;background:rgba(255,71,87,0.08);border:1px solid rgba(255,71,87,0.2);border-radius:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><i class="fas fa-exclamation-triangle" style="color:var(--danger);"></i><span style="font-size:12px;font-weight:700;color:var(--danger);">ئاگاداری ستۆک:</span>' + low.map(function(t){ return '<span class="stock-low"><i class="fas fa-cube" style="font-size:9px;"></i> '+t.name+' ('+t.stock+' دانە)</span>'; }).join(' ') + '</div>';
+        }
+
+        // ==========================
+        // ===== تانکەکان =====
+        // ==========================
+‏        function saveTank() {
+‏            var name=document.getElementById('tName').value.trim();
+‏            var size=parseInt(document.getElementById('tSize').value);
+‏            var price=parseInt(document.getElementById('tPrice').value);
+‏            var stock=parseInt(document.getElementById('tStock').value)||0;
+‏            var minStock=parseInt(document.getElementById('tMinStock').value)||0;
+‏            var color=document.getElementById('tColor').value;
+‏            if(!name){toast('تکایە ناو بنووسە','error');return;}
+‏            if(!size||size<=0){toast('تکایە قەبارەی دروست بنووسە','error');return;}
+‏            if(isNaN(price)||price<0){toast('تکایە نرخی دروست بنووسە','error');return;}
+‏            if(editingId!==null){
+‏                var idx=tanks.findIndex(function(t){return t.id===editingId;});
+‏                if(idx!==-1){ tanks[idx]={...tanks[idx],name,size,price,stock,minStock,color,updatedAt:new Date().toISOString()}; toast('تانک بە سەرکەوتوویی گۆڕدرا'); }
+‏                cancelEdit();
+‏            } else {
+‏                tanks.unshift({id:Date.now(),name,size,price,stock,minStock,color,createdAt:new Date().toISOString(),updatedAt:null});
+‏                toast('تانکی نوێ زیادکرا');
+            }
+‏            save();renderTanks();updateStats();clearForm();
+        }
+
+‏        function editTank(id) {
+‏            var t=tanks.find(function(x){return x.id===id;});
+‏            if(!t)return;
+‏            editingId=id;
+‏            document.getElementById('tName').value=t.name;
+‏            document.getElementById('tSize').value=t.size;
+‏            document.getElementById('tPrice').value=t.price;
+‏            document.getElementById('tStock').value=t.stock||0;
+‏            document.getElementById('tMinStock').value=t.minStock||0;
+‏            document.getElementById('tColor').value=t.color;
+‏            document.getElementById('formTitle').textContent='گۆڕینکاری لە تانک';
+‏            document.getElementById('formSub').textContent=t.name+' - '+t.size+' لیتر';
+‏            document.getElementById('formIcon').className='fas fa-pen';
+‏            document.getElementById('editBadge').style.display='inline-flex';
+‏            document.getElementById('saveBtn').innerHTML='<i class="fas fa-check"></i> نوێکردنەوە';
+‏            document.getElementById('cancelBtn').style.display='inline-flex';
+‏            window.scrollTo({top:0,behavior:'smooth'});
+‏            toast('تانی دەستکاری بکەیت','info');
+        }
+
+‏        function cancelEdit() {
+‏            editingId=null;clearForm();
+‏            document.getElementById('formTitle').textContent='زیادکردنی تانکی نوێ';
+‏            document.getElementById('formSub').textContent='قەبارە، نرخ، و ستۆک تۆمار بکە';
+‏            document.getElementById('formIcon').className='fas fa-plus';
+‏            document.getElementById('editBadge').style.display='none';
+‏            document.getElementById('saveBtn').innerHTML='<i class="fas fa-save"></i> پاشەکەوت';
+‏            document.getElementById('cancelBtn').style.display='none';
+        }
+
+‏        function clearForm() {
+‏            document.getElementById('tName').value='';
+‏            document.getElementById('tSize').value='';
+‏            document.getElementById('tPrice').value='';
+‏            document.getElementById('tStock').value='';
+‏            document.getElementById('tMinStock').value='';
+‏            document.getElementById('tColor').value='سپی';
+        }
+
+‏        function deleteTank(id) {
+‏            var t=tanks.find(function(x){return x.id===id;});
+‏            if(!t)return;
+‏            deleteTarget=id;deleteType='tank';
+‏            document.getElementById('deleteText').textContent='تانکی "'+t.name+'" ('+t.size+' لیتر) دەسڕدرێتەوە';
+‏            document.getElementById('deleteModal').classList.add('active');
+        }
+
+‏        function confirmDelete() {
+‏            if(deleteType==='tank'){
+‏                tanks=tanks.filter(function(t){return t.id!==deleteTarget;});
+‏                if(editingId===deleteTarget)cancelEdit();
+‏                save();renderTanks();updateStats();toast('تانک سڕدرایەوە');
+‏            } else if(deleteType==='invoice'){
+‏                invoices=invoices.filter(function(i){return i.id!==deleteTarget;});
+‏                save();renderInvoices();updateStats();toast('فاتۆرە سڕدرایەوە');
+‏            } else if(deleteType==='expense'){
+‏                expenses=expenses.filter(function(e){return e.id!==deleteTarget;});
+‏                save();renderExpenses();updateStats();toast('خەرجی سڕدرایەوە');
+            }
+‏            closeModal('deleteModal');deleteTarget=null;deleteType='';
+        }
+
+‏        function renderTanks() {
+‏            var search=document.getElementById('searchTanks').value.trim().toLowerCase();
+‏            var filtered=tanks;
+‏            if(search){filtered=tanks.filter(function(t){return t.name.toLowerCase().includes(search)||String(t.size).includes(search)||String(t.price).includes(search)||t.color.includes(search);});}
+‏            var tbody=document.getElementById('tanksBody');
+‏            var empty=document.getElementById('emptyTanks');
+‏            var table=document.getElementById('tanksTable');
+‏            if(filtered.length===0){table.style.display='none';empty.style.display='block';return;}
+‏            table.style.display='table';empty.style.display='none';
+‏            tbody.innerHTML=filtered.map(function(t,i){
+‏                var stockHtml;
+‏                if(t.minStock && t.stock<=t.minStock){ stockHtml='<span class="stock-low"><i class="fas fa-exclamation" style="font-size:9px;"></i> '+t.stock+'</span>'; }
+‏                else { stockHtml='<span class="stock-ok"><i class="fas fa-check" style="font-size:9px;"></i> '+t.stock+'</span>'; }
+‏                return '<tr><td data-label="#" style="color:var(--text-secondary);font-weight:600;font-size:12px;">'+(i+1)+'</td><td data-label="ناو" style="font-weight:700;">'+t.name+'</td><td data-label="قەبارە"><span class="size-badge"><i class="fas fa-droplet" style="font-size:10px;"></i>'+fmt(t.size)+' ل</span></td><td data-label="نرخ"><span class="price-tag">'+fmt(t.price)+'</span></td><td data-label="ستۆک">'+stockHtml+'</td><td data-label="ڕەنگ">'+getColorDot(t.color)+'</td><td data-label="کردار"><div style="display:flex;gap:6px;"><button class="btn btn-edit btn-sm" onclick="editTank('+t.id+')"><i class="fas fa-pen"></i></button><button class="btn btn-delete btn-sm" onclick="deleteTank('+t.id+')"><i class="fas fa-trash"></i></button></div></td></tr>';
+‏            }).join('');
+        }
+
+        // ==========================
+        // ===== فرۆشتن =====
+        // ==========================
+‏        function populateTankSelect() {
+‏            var sel=document.getElementById('selTank');
+‏            sel.innerHTML=tanks.map(function(t){return '<option value="'+t.id+'">'+t.name+' - '+fmt(t.size)+' ل - '+fmt(t.price)+' د - [ستۆک: '+t.stock+']</option>';}).join('');
+‏            if(tanks.length>0)updateSelPrice();
+        }
+
+‏        function updateSelPrice() {
+‏            var id=parseInt(document.getElementById('selTank').value);
+‏            var t=tanks.find(function(x){return x.id===id;});
+‏            if(t)document.getElementById('selPrice').value=t.price;
+        }
+
+‏        function togglePartial() {
+‏            var v=document.getElementById('payType').value;
+‏            document.getElementById('partialPayRow').style.display = v==='partial' ? 'block' : 'none';
+‏            if(v==='partial') calcPartial();
+        }
+
+‏        function calcPartial() {
+‏            var total=getInvoiceTotal();
+‏            var cash=parseInt(document.getElementById('partialCash').value)||0;
+‏            var debt=Math.max(0,total-cash);
+‏            document.getElementById('partialDebt').value=debt;
+        }
+
+‏        function getInvoiceTotal() {
+‏            var total=0;
+‏            currentInvoice.forEach(function(it){total+=it.qty*it.price;});
+‏            return total;
+        }
+
+‏        function addInvoiceItem() {
+‏            var tankId=parseInt(document.getElementById('selTank').value);
+‏            var qty=parseInt(document.getElementById('selQty').value);
+‏            var price=parseInt(document.getElementById('selPrice').value);
+‏            var t=tanks.find(function(x){return x.id===tankId;});
+‏            if(!t){toast('تانک هەڵبژێرە','error');return;}
+‏            if(!qty||qty<=0){toast('ژمارەی دروست بنووسە','error');return;}
+‏            if(isNaN(price)||price<0){toast('نرخی دروست بنووسە','error');return;}
+‏            if(qty > (t.stock||0)){toast('ستۆک کافی نییە! تەنیا '+t.stock+' دانە هەیە','error');return;}
+‏            var existing=currentInvoice.find(function(it){return it.tankId===tankId&&it.price===price;});
+‏            if(existing){
+‏                if(existing.qty+qty > (t.stock||0)){toast('ستۆک کافی نییە بۆ ئەم ژمارەیە','error');return;}
+‏                existing.qty+=qty;
+‏            } else {
+‏                currentInvoice.push({tankId:tankId,name:t.name,size:t.size,color:t.color,qty:qty,price:price});
+            }
+‏            renderInvoiceItems();
+‏            document.getElementById('selQty').value=1;
+‏            toast('تانک زیادکرا بۆ فاتۆرە');
+        }
+
+‏        function removeInvoiceItem(idx) { currentInvoice.splice(idx,1); renderInvoiceItems(); if(document.getElementById('payType').value==='partial') calcPartial(); }
+
+‏        function renderInvoiceItems() {
+‏            var box=document.getElementById('invoiceItemsList');
+‏            var empty=document.getElementById('emptyInvoice');
+‏            if(currentInvoice.length===0){box.innerHTML='';empty.style.display='block';document.getElementById('totalQty').textContent='0';document.getElementById('totalPrice').textContent='0';return;}
+‏            empty.style.display='none';
+‏            var totalQ=0,totalP=0;
+‏            box.innerHTML=currentInvoice.map(function(it,i){
+‏                var sub=it.qty*it.price;totalQ+=it.qty;totalP+=sub;
+‏                return '<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:rgba(10,22,40,0.5);border-radius:8px;margin-bottom:6px;border:1px solid var(--border);flex-wrap:wrap;gap:8px;"><div style="display:flex;align-items:center;gap:10px;flex:1;min-width:200px;"><span class="size-badge" style="font-size:11px;">'+fmt(it.size)+' ل</span><div><div style="font-weight:700;font-size:13px;">'+it.name+'</div><div style="font-size:11px;color:var(--text-secondary);">'+getColorDot(it.color)+' x '+it.qty+' = <span style="color:var(--warning);font-weight:700;">'+fmt(sub)+'</span></div></div></div><div style="display:flex;align-items:center;gap:8px;"><span style="font-size:13px;font-weight:700;color:var(--warning);">'+fmt(it.price)+' د</span><button class="btn btn-delete btn-sm" onclick="removeInvoiceItem('+i+')" style="padding:5px 10px;"><i class="fas fa-times"></i></button></div></div>';
+‏            }).join('');
+‏            document.getElementById('totalQty').textContent=totalQ;
+‏            document.getElementById('totalPrice').textContent=fmt(totalP);
+‏            if(document.getElementById('payType').value==='partial') calcPartial();
+        }
+
+‏        function clearInvoice() {
+‏            currentInvoice=[];
+‏            renderInvoiceItems();
+‏            document.getElementById('custName').value='';
+‏            document.getElementById('custPhone').value='';
+‏            document.getElementById('custAddr').value='';
+‏            document.getElementById('payType').value='cash';
+‏            document.getElementById('partialPayRow').style.display='none';
+‏            document.getElementById('partialCash').value='';
+‏            document.getElementById('partialDebt').value='';
+        }
+
+‏        function completeSale() {
+‏            if(currentInvoice.length===0){toast('بەلایەکەم تانک زیاد بکە','error');return;}
+‏            var custName=document.getElementById('custName').value.trim()||'بێ ناو';
+‏            var custPhone=document.getElementById('custPhone').value.trim()||'—';
+‏            var custAddr=document.getElementById('custAddr').value.trim()||'—';
+‏            var payType=document.getElementById('payType').value;
+‏            var total=getInvoiceTotal();
+‏            var debtOriginal=0, debtPaid=0, paidAmount=0;
+‏            if(payType==='cash'){ paidAmount=total; }
+‏            else if(payType==='debt'){ debtOriginal=total; }
+‏            else if(payType==='partial'){
+‏                paidAmount=parseInt(document.getElementById('partialCash').value)||0;
+‏                if(paidAmount>=total){toast('بەشی نەقد دەبێت کەمتر بێت لە کۆی گشتی','error');return;}
+‏                debtOriginal=total-paidAmount;
+            }
+
+            // کەمکردنی ستۆک
+‏            currentInvoice.forEach(function(it){
+‏                var t=tanks.find(function(x){return x.id===it.tankId;});
+‏                if(t) t.stock = Math.max(0,(t.stock||0)-it.qty);
+            });
+
+‏            var inv={
+‏                id:Date.now(),
+‏                invoiceNo:'INV-'+String(invoices.length+1).padStart(4,'0'),
+‏                customer:{name:custName,phone:custPhone,address:custAddr},
+‏                items:JSON.parse(JSON.stringify(currentInvoice)),
+‏                total:total,
+‏                payType:payType,
+‏                paidAmount:paidAmount,
+‏                debtOriginal:debtOriginal,
+‏                debtPaid:debtPaid,
+‏                date:new Date().toISOString()
+            };
+‏            invoices.unshift(inv);
+‏            save();updateStats();renderTanks();clearInvoice();
+‏            toast('فاتۆرەی '+inv.invoiceNo+' بە سەرکەوتوویی تۆمارکرا');
+        }
+
+        // ==========================
+        // ===== فاتۆرەکان =====
+        // ==========================
+‏        function renderInvoices() {
+‏            var search=(document.getElementById('searchInv').value||'').trim().toLowerCase();
+‏            var from=document.getElementById('invFrom').value;
+‏            var to=document.getElementById('invTo').value;
+‏            var payF=document.getElementById('invPayFilter').value;
+‏            var filtered=invoices;
+‏            if(search){filtered=filtered.filter(function(i){return i.customer.name.toLowerCase().includes(search)||i.customer.phone.includes(search)||i.invoiceNo.toLowerCase().includes(search);});}
+‏            if(from){filtered=filtered.filter(function(i){return i.date>=from;});}
+‏            if(to){var toEnd=to+'T23:59:59';filtered=filtered.filter(function(i){return i.date<=toEnd;});}
+‏            if(payF!=='all'){filtered=filtered.filter(function(i){return i.payType===payF;});}
+‏            var tbody=document.getElementById('invBody');
+‏            var empty=document.getElementById('emptyInv');
+‏            var table=document.querySelector('#panel-invoices .data-table');
+‏            if(filtered.length===0){table.style.display='none';empty.style.display='block';return;}
+‏            table.style.display='table';empty.style.display='none';
+‏            tbody.innerHTML=filtered.map(function(inv,i){
+‏                var qty=0;inv.items.forEach(function(it){qty+=it.qty;});
+‏                var remaining=(inv.debtOriginal||0)-(inv.debtPaid||0);
+‏                var debtHtml=remaining>0?'<span class="price-tag" style="color:var(--danger);font-size:13px;">'+fmt(remaining)+'</span>':'<span style="color:var(--text-secondary);font-size:12px;">—</span>';
+‏                return '<tr><td data-label="#" style="color:var(--text-secondary);font-size:12px;font-weight:600;">'+(i+1)+'</td><td data-label="ژمارە" style="font-weight:700;color:var(--accent);">'+inv.invoiceNo+'</td><td data-label="کڕیار">'+inv.customer.name+'</td><td data-label="مۆبایل" style="color:var(--text-secondary);direction:ltr;text-align:right;">'+inv.customer.phone+'</td><td data-label="دانە">'+qty+'</td><td data-label="کۆ"><span class="price-tag">'+fmt(inv.total)+'</span></td><td data-label="پارەدان">'+payBadge(inv.payType)+'</td><td data-label="قەرز">'+debtHtml+'</td><td data-label="بەروار" style="color:var(--text-secondary);font-size:11px;white-space:nowrap;">'+fmtDateShort(inv.date)+'</td><td data-label="کردار"><div style="display:flex;gap:6px;"><button class="btn btn-info btn-sm" onclick="viewInvoice('+inv.id+')"><i class="fas fa-eye"></i></button><button class="btn btn-delete btn-sm" onclick="deleteInvoice('+inv.id+')"><i class="fas fa-trash"></i></button></div></td></tr>';
+‏            }).join('');
+        }
+
+‏        function viewInvoice(id) {
+‏            viewingInvId=id;
+‏            var inv=invoices.find(function(x){return x.id===id;});
+‏            if(!inv)return;
+‏            var html='<div style="margin-bottom:16px;padding:14px;background:rgba(10,22,40,0.5);border-radius:10px;border:1px solid var(--border);">';
+‏            html+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;">';
+‏            html+='<div><span style="color:var(--text-secondary);">ژمارەی فاتۆرە:</span> <strong style="color:var(--accent);">'+inv.invoiceNo+'</strong></div>';
+‏            html+='<div><span style="color:var(--text-secondary);">بەروار:</span> <strong>'+fmtDate(inv.date)+'</strong></div>';
+‏            html+='<div><span style="color:var(--text-secondary);">کڕیار:</span> <strong>'+inv.customer.name+'</strong></div>';
+‏            html+='<div><span style="color:var(--text-secondary);">مۆبایل:</span> <strong>'+inv.customer.phone+'</strong></div>';
+‏            html+='<div><span style="color:var(--text-secondary);">شوێن:</span> <strong>'+inv.customer.address+'</strong></div>';
+‏            html+='<div><span style="color:var(--text-secondary);">پارەدان:</span> '+payBadge(inv.payType)+'</div>';
+‏            if(inv.debtOriginal>0){ html+='<div><span style="color:var(--text-secondary);">قەرزی ماوە:</span> <strong style="color:var(--danger);">'+fmt(inv.debtOriginal-inv.debtPaid)+' دینار</strong></div>'; }
+‏            html+='</div></div>';
+‏            html+='<table class="data-table" style="font-size:12px;"><thead><tr><th>تانک</th><th>قەبارە</th><th>دانە</th><th>نرخ</th><th>کۆ</th></tr></thead><tbody>';
+‏            inv.items.forEach(function(it){
+‏                html+='<tr><td>'+it.name+'</td><td>'+fmt(it.size)+' ل</td><td>'+it.qty+'</td><td>'+fmt(it.price)+'</td><td style="font-weight:700;color:var(--warning);">'+fmt(it.qty*it.price)+'</td></tr>';
+            });
+‏            html+='</tbody></table>';
+‏            html+='<div style="text-align:left;margin-top:14px;font-size:18px;font-weight:900;color:var(--warning);">کۆی گشتی: '+fmt(inv.total)+' دینار</div>';
+‏            document.getElementById('invDetailContent').innerHTML=html;
+‏            document.getElementById('invDetailModal').classList.add('active');
+        }
+
+‏        function printInvoice() {
+‏            var inv=invoices.find(function(x){return x.id===viewingInvId;});
+‏            if(!inv)return;
+‏            var html='<h2 style="text-align:center;margin-bottom:20px;">فاتۆرەی فرۆشتن</h2>';
+‏            html+='<p>ژمارە: <strong>'+inv.invoiceNo+'</strong> | بەروار: '+fmtDate(inv.date)+'</p>';
+‏            html+='<p>کڕیار: '+inv.customer.name+' | مۆبایل: '+inv.customer.phone+' | شوێن: '+inv.customer.address+'</p>';
+‏            html+='<p>پارەدان: '+inv.payType+'</p>';
+‏            html+='<hr style="margin:15px 0;">';
+‏            html+='<table style="width:100%;border-collapse:collapse;font-size:13px;"><thead><tr style="background:#f0f0f0;"><th style="border:1px solid #ddd;padding:8px;text-align:right;">تانک</th><th style="border:1px solid #ddd;padding:8px;text-align:right;">قەبارە</th><th style="border:1px solid #ddd;padding:8px;text-align:right;">دانە</th><th style="border:1px solid #ddd;padding:8px;text-align:right;">نرخ</th><th style="border:1px solid #ddd;padding:8px;text-align:right;">کۆ</th></tr></thead><tbody>';
+‏            inv.items.forEach(function(it){html+='<tr><td style="border:1px solid #ddd;padding:8px;">'+it.name+'</td><td style="border:1px solid #ddd;padding:8px;">'+fmt(it.size)+' ل</td><td style="border:1px solid #ddd;padding:8px;">'+it.qty+'</td><td style="border:1px solid #ddd;padding:8px;">'+fmt(it.price)+'</td><td style="border:1px solid #ddd;padding:8px;font-weight:bold;">'+fmt(it.qty*it.price)+'</td></tr>';});
+‏            html+='</tbody></table>';
+‏            html+='<p style="text-align:left;margin-top:15px;font-size:18px;font-weight:bold;">کۆی گشتی: '+fmt(inv.total)+' دینار</p>';
+‏            document.getElementById('printArea').innerHTML=html;
+‏            window.print();
+        }
+
+‏        function deleteInvoice(id) {
+‏            var inv=invoices.find(function(x){return x.id===id;});
+‏            if(!inv)return;
+‏            deleteTarget=id;deleteType='invoice';
+‏            document.getElementById('deleteText').textContent='فاتۆرەی "'+inv.invoiceNo+'" دەسڕدرێتەوە';
+‏            document.getElementById('deleteModal').classList.add('active');
+        }
+
+        // ==========================
+        // ===== قەرزەکان =====
+        // ==========================
+‏        function renderDebts() {
+‏            var debts=invoices.filter(function(i){return (i.debtOriginal||0)-(i.debtPaid||0) > 0;});
+‏            var tbody=document.getElementById('debtBody');
+‏            var empty=document.getElementById('emptyDebt');
+‏            var table=document.querySelector('#panel-debts .data-table');
+‏            var totalOrig=0,totalPaidD=0,totalRemainD=0;
+‏            debts.forEach(function(d){totalOrig+=d.debtOriginal||0;totalPaidD+=d.debtPaid||0;totalRemainD+=(d.debtOriginal||0)-(d.debtPaid||0);});
+‏            document.getElementById('debtOrig').textContent=fmt(totalOrig);
+‏            document.getElementById('debtPaid').textContent=fmt(totalPaidD);
+‏            document.getElementById('debtRemain').textContent=fmt(totalRemainD);
+‏            if(debts.length===0){table.style.display='none';empty.style.display='block';return;}
+‏            table.style.display='table';empty.style.display='none';
+‏            tbody.innerHTML=debts.map(function(inv){
+‏                var remaining=(inv.debtOriginal||0)-(inv.debtPaid||0);
+‏                var statusHtml;
+‏                if(inv.debtPaid>=inv.debtOriginal) statusHtml='<span class="paid-badge">پارەدراو</span>';
+‏                else if(inv.debtPaid>0) statusHtml='<span class="partial-badge">بەشی پارەدراو</span>';
+‏                else statusHtml='<span class="debt-badge">قەرز</span>';
+‏                return '<tr><td data-label="فاتۆرە" style="font-weight:700;color:var(--accent);">'+inv.invoiceNo+'</td><td data-label="کڕیار">'+inv.customer.name+'</td><td data-label="مۆبایل" style="direction:ltr;text-align:right;color:var(--text-secondary);">'+inv.customer.phone+'</td><td data-label="ئەسڵی" style="font-weight:700;">'+fmt(inv.debtOriginal)+'</td><td data-label="پارەدراو" style="color:#22c55e;font-weight:700;">'+fmt(inv.debtPaid)+'</td><td data-label="ماوە" style="color:var(--danger);font-weight:800;">'+fmt(remaining)+'</td><td data-label="دۆخ">'+statusHtml+'</td><td data-label="بەروار" style="color:var(--text-secondary);font-size:11px;">'+fmtDateShort(inv.date)+'</td><td data-label="کردار"><button class="btn btn-success btn-sm" onclick="openPayDebt('+inv.id+')"><i class="fas fa-money-bill-wave"></i> پارەدان</button></td></tr>';
+‏            }).join('');
+        }
+
+‏        function openPayDebt(id) {
+‏            payingDebtId=id;
+‏            var inv=invoices.find(function(x){return x.id===id;});
+‏            if(!inv)return;
+‏            var remaining=(inv.debtOriginal||0)-(inv.debtPaid||0);
+‏            document.getElementById('payDebtInfo').textContent=inv.invoiceNo+' - '+inv.customer.name+' | ماوە: '+fmt(remaining)+' دینار';
+‏            document.getElementById('payDebtAmount').value='';
+‏            document.getElementById('payDebtAmount').max=remaining;
+‏            document.getElementById('payDebtModal').classList.add('active');
+        }
+
+‏        function confirmPayDebt() {
+‏            var amount=parseInt(document.getElementById('payDebtAmount').value);
+‏            if(!amount||amount<=0){toast('بەهای دروست بنووسە','error');return;}
+‏            var inv=invoices.find(function(x){return x.id===payingDebtId;});
+‏            if(!inv)return;
+‏            var remaining=(inv.debtOriginal||0)-(inv.debtPaid||0);
+‏            if(amount>remaining){toast('بها زیاترە لە قەرزی ماوە','error');return;}
+‏            inv.debtPaid=(inv.debtPaid||0)+amount;
+‏            if(inv.debtPaid>=inv.debtOriginal) inv.payType='cash';
+‏            else inv.payType='partial';
+‏            save();renderDebts();updateStats();
+‏            closeModal('payDebtModal');
+‏            toast(fmt(amount)+' دینار پارەدرا بۆ '+inv.invoiceNo);
+        }
+
+        // ==========================
+        // ===== خەرجیەکان =====
+        // ==========================
+‏        function addExpense() {
+‏            var name=document.getElementById('expName').value.trim();
+‏            var amount=parseInt(document.getElementById('expAmount').value);
+‏            var category=document.getElementById('expCategory').value;
+‏            if(!name){toast('تکایە ناوی خەرجی بنووسە','error');return;}
+‏            if(!amount||amount<=0){toast('تکایە بهای دروست بنووسە','error');return;}
+‏            expenses.unshift({id:Date.now(),name:name,amount:amount,category:category,date:new Date().toISOString()});
+‏            save();renderExpenses();updateStats();
+‏            document.getElementById('expName').value='';
+‏            document.getElementById('expAmount').value='';
+‏            toast('خەرجی تۆمارکرا');
+        }
+
+‏        function deleteExpense(id) {
+‏            var e=expenses.find(function(x){return x.id===id;});
+‏            if(!e)return;
+‏            deleteTarget=id;deleteType='expense';
+‏            document.getElementById('deleteText').textContent='خەرجیی "'+e.name+'" ('+fmt(e.amount)+' دینار) دەسڕدرێتەوە';
+‏            document.getElementById('deleteModal').classList.add('active');
+        }
+
+‏        function renderExpenses() {
+‏            var search=(document.getElementById('searchExp').value||'').trim().toLowerCase();
+‏            var from=document.getElementById('expFrom').value;
+‏            var to=document.getElementById('expTo').value;
+‏            var filtered=expenses;
+‏            if(search){filtered=filtered.filter(function(e){return e.name.toLowerCase().includes(search)||e.category.includes(search);});}
+‏            if(from){filtered=filtered.filter(function(e){return e.date>=from;});}
+‏            if(to){var toEnd=to+'T23:59:59';filtered=filtered.filter(function(e){return e.date<=toEnd;});}
+‏            var tbody=document.getElementById('expBody');
+‏            var empty=document.getElementById('emptyExp');
+‏            var table=document.querySelector('#panel-expenses .data-table:last-of-type');
+‏            if(!table) table=document.querySelector('#panel-expenses .data-table');
+‏            if(filtered.length===0){table.style.display='none';empty.style.display='block';return;}
+‏            table.style.display='table';empty.style.display='none';
+‏            var catColors={'بارکردن':'#3b82f6','کرێ':'#f59e0b','کارەبا':'#eab308','ئاو':'#06b6d4','چاککردنەوە':'#8b5cf6','ماتۆر':'#ef4444','ئامێر':'#6366f1','ئایندەم':'#ec4899','هیتر':'#8a9bb5'};
+‏            tbody.innerHTML=filtered.map(function(e,i){
+‏                var c=catColors[e.category]||'#8a9bb5';
+‏                return '<tr><td data-label="#" style="color:var(--text-secondary);font-size:12px;font-weight:600;">'+(i+1)+'</td><td data-label="ناو" style="font-weight:700;">'+e.name+'</td><td data-label="بها"><span class="price-tag">'+fmt(e.amount)+'</span></td><td data-label="جۆر"><span style="display:inline-flex;align-items:center;gap:5px;padding:3px 10px;background:'+c+'15;border:1px solid '+c+'30;border-radius:16px;color:'+c+';font-size:11px;font-weight:700;">'+e.category+'</span></td><td data-label="بەروار" style="color:var(--text-secondary);font-size:11px;">'+fmtDateShort(e.date)+'</td><td data-label="کردار"><button class="btn btn-delete btn-sm" onclick="deleteExpense('+e.id+')"><i class="fas fa-trash"></i></button></td></tr>';
+‏            }).join('');
+        }
+
+        // ==========================
+        // ===== مێژوو =====
+        // ==========================
+‏        function renderHistory() {
+‏            var from=document.getElementById('histFrom').value;
+‏            var to=document.getElementById('histTo').value;
+‏            var allItems=[];
+‏            invoices.forEach(function(inv){
+‏                inv.items.forEach(function(it){
+‏                    allItems.push({date:inv.date,name:it.name,size:it.size,qty:it.qty,price:it.price,sub:it.qty*it.price,customer:inv.customer.name});
+                });
+            });
+‏            if(from) allItems=allItems.filter(function(x){return x.date>=from;});
+‏            if(to){var toEnd=to+'T23:59:59';allItems=allItems.filter(function(x){return x.date<=toEnd;});}
+
+            // ترین فرۆشراوەکان
+‏            var topMap={};
+‏            allItems.forEach(function(it){
+‏                if(!topMap[it.name]) topMap[it.name]={name:it.name,size:it.size,qty:0,income:0};
+‏                topMap[it.name].qty+=it.qty;
+‏                topMap[it.name].income+=it.sub;
+            });
+‏            var topArr=Object.values(topMap).sort(function(a,b){return b.income-a.income;}).slice(0,5);
+‏            var topBox=document.getElementById('topSellers');
+‏            var emptyTop=document.getElementById('emptyTop');
+‏            if(topArr.length===0){topBox.innerHTML='';emptyTop.style.display='block';}
+‏            else {
+‏                emptyTop.style.display='none';
+‏                var medals=['🥇','🥈','🥉','4️⃣','5️⃣'];
+‏                topBox.innerHTML=topArr.map(function(t,i){
+‏                    return '<div style="padding:14px;background:rgba(10,22,40,0.5);border:1px solid var(--border);border-radius:10px;"><div style="font-size:20px;margin-bottom:6px;">'+medals[i]+'</div><div style="font-weight:700;font-size:14px;margin-bottom:4px;">'+t.name+'</div><div style="font-size:11px;color:var(--text-secondary);margin-bottom:8px;">'+fmt(t.size)+' لیتر</div><div style="font-size:13px;font-weight:800;color:var(--warning);">'+fmt(t.income)+' دینار</div><div style="font-size:11px;color:var(--text-secondary);">'+t.qty+' دانە فرۆشرا</div></div>';
+‏                }).join('');
+            }
+
+            // مێژوو
+‏            var tbody=document.getElementById('histBody');
+‏            var empty=document.getElementById('emptyHist');
+‏            var table=document.querySelector('#panel-history .data-table:last-of-type');
+‏            if(!table) table=document.querySelector('#panel-history .data-table');
+‏            if(allItems.length===0){table.style.display='none';empty.style.display='block';return;}
+‏            table.style.display='table';empty.style.display='none';
+‏            tbody.innerHTML=allItems.map(function(it){
+‏                return '<tr><td data-label="بەروار" style="color:var(--text-secondary);font-size:11px;white-space:nowrap;">'+fmtDateShort(it.date)+'</td><td data-label="تانک" style="font-weight:700;">'+it.name+'</td><td data-label="قەبارە"><span class="size-badge" style="font-size:11px;">'+fmt(it.size)+' ل</span></td><td data-label="دانە">'+it.qty+'</td><td data-label="نرخ">'+fmt(it.price)+'</td><td data-label="کۆ" style="font-weight:700;color:var(--warning);">'+fmt(it.sub)+'</td><td data-label="کڕیار" style="color:var(--text-secondary);">'+it.customer+'</td></tr>';
+‏            }).join('');
+        }
+
+        // ==========================
+        // ===== باکئەپ =====
+        // ==========================
+‏        function exportData() {
+‏            var data={tanks:tanks,invoices:invoices,expenses:expenses,exportDate:new Date().toISOString()};
+‏            var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+‏            var a=document.createElement('a');
+‏            a.href=URL.createObjectURL(blob);
+‏            a.download='tank-backup-'+new Date().toISOString().slice(0,10)+'.json';
+‏            a.click();
+‏            toast('باکئەپ هەناردەکرا','success');
+        }
+
+‏        function importData(e) {
+‏            var file=e.target.files[0];
+‏            if(!file)return;
+‏            var reader=new FileReader();
+‏            reader.onload=function(ev){
+‏                try {
+‏                    var data=JSON.parse(ev.target.result);
+‏                    if(data.tanks) tanks=data.tanks;
+‏                    if(data.invoices) invoices=data.invoices;
+‏                    if(data.expenses) expenses=data.expenses;
+‏                    save();renderTanks();updateStats();
+‏                    toast('داتا بە سەرکەوتوویی گەڕایەوە','success');
+‏                } catch(err) {
+‏                    toast('فایلی هەڵەیە!','error');
+                }
+            };
+‏            reader.readAsText(file);
+‏            e.target.value='';
+        }
+
+        // === سەرەتا ===
+‏        renderTanks();
+‏        updateStats();
+‏    </script>
+‏</body>
+‏</html>
